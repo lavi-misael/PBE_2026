@@ -9,6 +9,7 @@
     $meses = $_POST['meses'];
 
     $modalidades = $_POST['modalidades'] ?? [];
+    // ?? -> faz com que se a lista/array não existir, criar uma vazia
 
     $aluno = new Aluno($nome, $peso, $altura);
     $matricula = new Matricula($aluno, $plano, $meses, $modalidades);

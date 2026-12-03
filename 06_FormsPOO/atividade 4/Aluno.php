@@ -1,9 +1,9 @@
 <?php
     class Aluno{
         
-        private string $nome;
-        private float $peso;
-        private float $altura;
+        private $nome;
+        private  $peso;
+        private $altura;
 
         public function __construct($nome, $peso, $altura) 
         {
@@ -17,10 +17,6 @@
         }
 
         public function calcularIMC(){
-            if ($this->altura <= 0) {
-                return 0;
-            }
-            
             return $this->peso / ($this->altura ** 2);
         }
 
@@ -33,12 +29,8 @@
                 return "Peso normal";
             } elseif ($imc < 30) {
                 return "Sobrepeso";
-            } elseif ($imc < 35) {
-                return "Obesidade Grau 1";
-            } elseif ($imc < 40) {
-                return "Obesidade Grau 2";
-            } else {
-                return "Obesidade Grau 3";
+            }else {
+                return "Obesidade";
             }
         }
     }

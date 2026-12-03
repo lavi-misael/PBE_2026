@@ -1,13 +1,13 @@
 <?php
 class Matricula{
         
-        private $aluno;
-        private string $plano;
-        private int $meses;
-        private array $modalidades;
+        private Aluno $aluno;
+        private $plano;
+        private $meses;
+        private $modalidades;
 
         
-        public function __construct($aluno, $plano, $meses, $modalidades)
+        public function __construct(Aluno $aluno, $plano, $meses, $modalidades)
         {
             $this->aluno = $aluno;
             $this->plano = $plano;
@@ -32,41 +32,32 @@ class Matricula{
         }
         public function calcularValorPlano()
         {
-            if ($this->plano == 'basico' || $this->plano == 'básico') {
+            if ($this->plano == 'basico') {
                 return 100.00;
-            } elseif ($this->plano == 'vip') {
+            } elseif ($this->plano == 'plus') {
                 return 180.00;
-            } elseif ($this->plano == 'premium') {
+            } else{
                 return 250.00;
-            } else {
-                return 0.00;
             }
         }
 
         public function calcularValorModalidade($modalidade)
         {
-            if ($modalidade == 'futebol') {
-                return 40.00;
-            } elseif ($modalidade == 'natação' || $modalidade == 'natacao') {
-                return 60.00;
-            } elseif ($modalidade == 'musculação' || $modalidade == 'musculacao') {
-                return 30.00;
-            } elseif ($modalidade == 'pilates') {
-                return 50.00;
-            } else {
-                return 0.00;
-            }
+            if ($modalidade == 'funcional') {
+                return 50;
+            } elseif ($modalidade == 'natação') {
+                return 60;
+            } else{
+                return 40;
+            } 
         }
 
         public function calcularMensalidade(){
-            $valorPlano = $this->calcularValorPlano();
-            $somaModalidades = 0.00;
-
+            $total= $this->calcularValorPlano();
             foreach ($this->modalidades as $modalidade) {
-                $somaModalidades += $this->calcularValorModalidade($modalidade);
+                $total += $this->calcularValorModalidade($modalidade);
             }
-
-            return $valorPlano + $somaModalidades;
+            return $total;
         }
 
         public function calcularPercentualDesconto(){
